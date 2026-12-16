@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!pyproject.toml
+!requirements.lock
+!src/
+!src/liqwid_liquidity_monitor/
+!src/liqwid_liquidity_monitor/*.py

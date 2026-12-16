@@ -1,0 +1,37 @@
+monitor:
+  market_id: USDM
+  expected_symbol: USDM
+  expected_policy_id: "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad"
+  expected_asset_name_hex: "0014df105553444d"
+  expected_decimals: 6
+  poll_interval_seconds: 30
+  request_timeout_seconds: 10
+  max_source_age_seconds: 90
+  max_future_skew_seconds: 30
+  retry_max_seconds: 60
+  timezone: UTC
+alerts:
+  minimum_liquidity: "300"
+  rearm_liquidity: "200"
+  material_increase: "300"
+  high_priority_liquidity: "2000"
+  full_exit_target: null
+  failure_after_seconds: 120
+  failure_repeat_seconds: 3600
+notifications:
+  enabled: false
+  server: "https://ntfy.sh"
+  topic: null
+  request_timeout_seconds: 5
+  retry_max_seconds: 60
+logging:
+  level: INFO
+  format: text
+  color: true
+  stream: stderr
+metrics:
+  enabled: true
+  listen_address: 0.0.0.0
+  port: 9809
+  path: /metrics
+  scrape_timeout_seconds: 10

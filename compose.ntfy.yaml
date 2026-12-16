@@ -1,0 +1,11 @@
+services:
+  monitor:
+    environment:
+      LIQWID_NTFY_TOKEN_FILE: /run/liqwid/ntfy.token
+    volumes:
+      - type: bind
+        source: ${MONITOR_RUNTIME_DIR:-./runtime}/ntfy.token
+        target: /run/liqwid/ntfy.token
+        read_only: true
+        bind:
+          create_host_path: false

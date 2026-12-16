@@ -1,0 +1,35 @@
+name: liqwid-liquidity-monitor
+services:
+  monitor:
+    image: ghcr.io/othmanb/liqwid-liquidity-monitor:0.3.1
+    user: "${MONITOR_UID:?set MONITOR_UID}:${MONITOR_GID:?set MONITOR_GID}"
+    command: ["run", "--config", "/run/liqwid/monitor.yaml", "--state-dir", "/var/lib/liqwid"]
+    volumes:
+      - type: bind
+        source: ${MONITOR_RUNTIME_DIR:-./runtime}/monitor.yaml
+        target: /run/liqwid/monitor.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${MONITOR_RUNTIME_DIR:-./runtime}/state
+        target: /var/lib/liqwid
+        bind:
+          create_host_path: false
+    ports:
+      # Container side is fixed at 9809 and must match metrics.port in the config; MONITOR_METRICS_PORT changes the host port only.
+      - "127.0.0.1:${MONITOR_METRICS_PORT:-9809}:9809"
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:9809/metrics', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
