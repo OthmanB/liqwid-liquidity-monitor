@@ -89,6 +89,7 @@ Keep both `-f` flags on later lifecycle commands in alert mode.
 | `config/monitor.example.yaml` | `USDC` (`wanUSDC`) | `9809` |
 | `config/monitor.usdcx.example.yaml` | `USDCx` | `9810` |
 | `config/monitor.usdm.example.yaml` | `USDM` | `9811` |
+| `config/monitor.djed.example.yaml` | `DJED` | `9812` |
 
 To run USDCx alongside the default USDC monitor, use a separate shell at the repository root:
 
@@ -105,7 +106,11 @@ docker compose -p liqwid-usdcx run --rm --no-deps monitor probe --config /run/li
 docker compose -p liqwid-usdcx up -d
 ```
 
-For USDM, use `./runtime/usdm`, host port `9811`, project `-p liqwid-usdm`, and `config/monitor.usdm.example.yaml` in the same steps. Keep the per-project environment and `-p` on every Compose command for that project, including `logs`, `exec`, and `down`. If you enable ntfy for an additional project, edit its own `monitor.yaml`, write `ntfy.token` in that project's runtime directory, and use both `-f` flags with its `-p` and environment. Never point two monitors at the same state directory.
+For USDM, use `./runtime/usdm`, host port `9811`, project `-p liqwid-usdm`, and `config/monitor.usdm.example.yaml` in the same steps.
+
+For DJED, use `./runtime/djed`, host port `9812`, project `-p liqwid-djed`, and `config/monitor.djed.example.yaml`. Liqwid's API flagged DJED as delisting when this example was verified. Check its current status in the [official Liqwid app](https://app.liqwid.finance/market/DJED); a liquidity reading does not mean you can withdraw.
+
+Keep the per-project environment and `-p` on every Compose command for that project, including `logs`, `exec`, and `down`. If you enable ntfy for an additional project, edit its own `monitor.yaml`, write `ntfy.token` in that project's runtime directory, and use both `-f` flags with its `-p` and environment. Never point two monitors at the same state directory.
 
 ## License
 

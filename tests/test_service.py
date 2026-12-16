@@ -17,7 +17,7 @@ def amounts(posts):
     return [re.search(r'([0-9.eE+]+) wanUSDC', post['message'])[1] for post in posts]
 
 
-@pytest.mark.parametrize(('suffix', 'market'), [('usdcx', 'USDCx'), ('usdm', 'USDM')])
+@pytest.mark.parametrize(('suffix', 'market'), [('usdcx', 'USDCx'), ('usdm', 'USDM'), ('djed', 'DJED')])
 @async_test
 async def test_new_market_alerts_once_at_the_minimum(tmp_path: Path, suffix, market):
     config = load_config(EXAMPLE.with_name(f'monitor.{suffix}.example.yaml'))
